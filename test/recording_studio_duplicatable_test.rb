@@ -20,7 +20,7 @@ class RecordingStudioDuplicatableTest < Minitest::Test
   end
 
   def test_version_exists
-    assert_equal "1.2.0", ::RecordingStudioDuplicatable::VERSION
+    assert_equal "1.3.0", ::RecordingStudioDuplicatable::VERSION
   end
 
   def test_duplicatable_capability_requires_recording_studio_capability_support
@@ -518,13 +518,13 @@ class RecordingStudioDuplicatableTest < Minitest::Test
     assert_includes readme_source, "recording_studio_accessible:install"
     assert_includes readme_source, "recording_studio_accessible:migrations"
     assert_includes readme_source, "RecordingStudioAccessible.authorized?"
-    assert_includes readme_source, 'tag: "v7.8.0"'
+    assert_includes readme_source, 'tag: "v7.17.0"'
     assert_includes readme_source, "RecordingStudio::Capabilities::Duplicatable.to("
-    assert_includes readme_source, 'tag: "v0.56.0"'
-    assert_includes readme_source, 'tag: "v1.2.3"'
-    assert_includes readme_source, 'tag: "v0.10.0"'
+    assert_includes readme_source, 'tag: "v0.71.0"'
+    assert_includes readme_source, 'tag: "v1.3.4"'
+    assert_includes readme_source, 'tag: "v0.12.0"'
     assert_includes readme_source, "create_root_recording!"
-    assert_includes readme_source, 'tag: "v0.2.0"'
+    assert_includes readme_source, 'tag: "v0.5.42"'
     assert_includes readme_source, "Hosts MUST run the Recording Studio 7.4, 7.5, and 7.7 migrations"
     assert_development_gemfiles_pin_release_tags
     refute_includes readme_source, "authorization_resolver"
@@ -608,13 +608,13 @@ class RecordingStudioDuplicatableTest < Minitest::Test
 
     pins = {
       "recording_studio" =>
-        'gem "recording_studio", "~> 7.8", github: "bowerbird-app/RecordingStudio", tag: "v7.8.0"',
-      "recording_studio_accessible" => 'tag: "v0.56.0"',
+        'gem "recording_studio", "~> 7.17", github: "bowerbird-app/RecordingStudio", tag: "v7.17.0"',
+      "recording_studio_accessible" => 'tag: "v0.71.0"',
       "recording_studio_metrics" =>
-        'gem "recording_studio_metrics", "~> 0.10", github: "bowerbird-app/RecordingStudio_metrics", tag: "v0.10.0"',
+        'gem "recording_studio_metrics", "~> 0.12", github: "bowerbird-app/RecordingStudio_metrics", tag: "v0.12.0"',
       "recording_studio_trashable" =>
-        'gem "recording_studio_trashable", "~> 1.2", github: "bowerbird-app/RecordingStudio_trashable", tag: "v1.2.3"',
-      "flat_pack" => 'gem "flat_pack", "~> 0.2", github: "bowerbird-app/flatpack", tag: "v0.2.0"'
+        'gem "recording_studio_trashable", "~> 1.3", github: "bowerbird-app/RecordingStudio_trashable", tag: "v1.3.4"',
+      "flat_pack" => 'gem "flat_pack", "~> 0.5", github: "bowerbird-app/flatpack", tag: "v0.5.42"'
     }
     pins.each do |gem_name, pin|
       assert_includes root_gemfile, pin, "root Gemfile missing #{gem_name} pin"
